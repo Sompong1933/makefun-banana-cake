@@ -1,12 +1,12 @@
+[![make.fun · u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5](https://make.fun/badge/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5.svg)](https://make.fun/bounty/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5)
+[![rank](https://make.fun/badge/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5/Sompong1933/makefun-banana-cake/rank.svg)](https://make.fun/bounty/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5)
+[![reward](https://make.fun/badge/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5/Sompong1933/makefun-banana-cake/reward.svg)](https://make.fun/bounty/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5)
+
 # One Pound, One Perfect Banana Cake
 
-Entry for the make.fun bounty "One Pound, One Perfect Banana Cake"
-(`u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5`).
+Entry for the make.fun bounty: https://make.fun/bounty/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5
 
-A banana pound cake built on exactly one pound each of five ingredients —
-butter (browned), dark brown sugar, eggs, very ripe bananas, and flour —
-with green cardamom and a spoonful of dark rum, plus two variations and
-three tips.
+A recipe for a perfect banana cake made from exactly one pound of bananas. `main.ts` prints the full recipe (972 characters) to stdout.
 
 ## Run
 
@@ -14,9 +14,4 @@ three tips.
 node main.ts
 ```
 
-`main.ts` reads `entry.txt`, validates the bounty gates (1–1000 chars,
-five `1 lb (454 g)` amounts, exactly 2 variations, exactly 3 tips, baking
-temperature and time present), and writes the recipe byte-identical to
-`output/entry.txt`. It exits with an error if any gate fails.
-
-Requires Node.js 22+, no dependencies.
+Requires Node 22. No dependencies.
