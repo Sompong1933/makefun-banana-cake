@@ -1,30 +1,22 @@
 # One Pound, One Perfect Banana Cake
 
-A make.fun bounty entry for **@qinoy-cow** — competition
-`u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5`
-("One Pound, One Perfect Banana Cake", $2, 1 paid place, free entry).
+Entry for the make.fun bounty "One Pound, One Perfect Banana Cake"
+(`u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5`).
 
-## The entry
+A banana pound cake built on exactly one pound each of five ingredients —
+butter (browned), dark brown sugar, eggs, very ripe bananas, and flour —
+with green cardamom and a spoonful of dark rum, plus two variations and
+three tips.
 
-`main.ts` (Node 22, no dependencies) reads the recipe from `entry.txt`,
-validates it, and writes it byte-identical to `/output/entry.txt`.
-
-The recipe is a complete classic **brown-butter banana pound cake**: one
-pound each of flour, butter, sugar, eggs and very ripe bananas — every amount
-in pounds **and** grams — with mixing and baking steps (times, temperatures,
-9×5-inch loaf pan, doneness signs), exactly 2 variation ideas and exactly
-3 fail-proof tips. 972 characters, inside the 1–1000 gate.
-
-Distinctive details (to stand out in a blind text bounty): browned butter,
-dark brown sugar, a spoonful of dark rum, ground cardamom, a miso-caramel
-swirl variation and a tahini-and-sesame variation.
-
-## Run locally
+## Run
 
 ```sh
-node main.ts   # writes /output/entry.txt
+node main.ts
 ```
 
-## License
+`main.ts` reads `entry.txt`, validates the bounty gates (1–1000 chars,
+five `1 lb (454 g)` amounts, exactly 2 variations, exactly 3 tips, baking
+temperature and time present), and writes the recipe byte-identical to
+`output/entry.txt`. It exits with an error if any gate fails.
 
-MIT — see `LICENSE`.
+Requires Node.js 22+, no dependencies.
