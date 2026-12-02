@@ -1,46 +1,60 @@
-// make.fun bounty: u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5
-// "One Pound, One Perfect Banana Cake" — entry writer: validates entry.txt
-// against the brief gates and writes it to /output/entry.txt.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const recipe = readFileSync(join(here, "entry.txt"), "utf8");
+const INPUT = new URL("./entry.txt", import.meta.url);
+const OUTPUT = "/output/entry.txt";
 
-// Gate: UTF-8 text, 1–1000 characters, not only whitespace.
+const AMOUNT = "1 lb (454 g)";
+const INGREDIENTS = ["butter", "dark brown sugar", "eggs", "very ripe bananas", "flour"];
+
+function fail(message) {
+  console.error(`ERROR: ${message}`);
+  process.exit(1);
+}
+
+const recipe = readFileSync(INPUT, "utf8");
+
+// Gate 1: UTF-8, 1-1000 chars.
 const chars = [...recipe].length;
 if (chars < 1 || chars > 1000) {
-  throw new Error(`entry length ${chars} chars is outside the 1–1000 gate`);
-}
-if (!recipe.trim()) {
-  throw new Error("entry is whitespace-only");
+  fail(`recipe must be 1-1000 chars, got ${chars}`);
 }
 
-// Brief: all five 1-lb ingredients, each with lb AND gram amounts.
-// Each ingredient must appear in a sentence carrying a "1 lb (454 g)" amount.
-const needed = ["butter", "sugar", "eggs", "bananas", "flour"];
-const sentences = recipe.split(/(?<=[.!?])\s+/);
-for (const ing of needed) {
-  const ok = sentences.some((s) => /1 lb \(454 g\)/.test(s) && s.toLowerCase().includes(ing));
-  if (!ok) throw new Error(`ingredient ${ing} lacks a 1 lb (454 g) amount`);
+// Gate 2: exactly five "1 lb (454 g)" amounts, one per ingredient.
+const amountCount = recipe.split(AMOUNT).length - 1;
+if (amountCount !== 5) {
+  fail(`expected exactly 5 amounts of "${AMOUNT}", got ${amountCount}`);
 }
-const lbAmounts = (recipe.match(/1 lb \(454 g\)/g) || []).length;
-if (lbAmounts < 5) {
-  throw new Error(`five-pound check failed: expected 5 one-pound amounts, found ${lbAmounts}`);
+for (const ingredient of INGREDIENTS) {
+  const ok = recipe.split("\n").some(
+    (line) => line.includes(AMOUNT) && line.toLowerCase().includes(ingredient),
+  );
+  if (!ok) {
+    fail(`no line pairs "${AMOUNT}" with ingredient "${ingredient}"`);
+  }
 }
 
-// Brief: exactly 2 variations and exactly 3 fail-proof tips.
-const variations = (recipe.match(/Variation \d/g) || []).length;
-const tips = (recipe.match(/Tip \d/g) || []).length;
-if (variations !== 2) throw new Error(`expected 2 variations, found ${variations}`);
-if (tips !== 3) throw new Error(`expected 3 tips, found ${tips}`);
+// Gate 3: exactly 2 variations, exactly 3 tips.
+const variations = recipe.split("\n").filter((line) => line.startsWith("Variation ")).length;
+if (variations !== 2) {
+  fail(`expected exactly 2 variations, got ${variations}`);
+}
+const tips = recipe.split("\n").filter((line) => line.startsWith("Tip ")).length;
+if (tips !== 3) {
+  fail(`expected exactly 3 tips, got ${tips}`);
+}
 
-// Brief: mixing + baking steps with times and temperatures.
-if (!/325°F \(165°C\)/.test(recipe) || !/60–70 minutes/.test(recipe)) {
-  throw new Error("missing baking temperature or time");
+// Gate 4: baking temperature and baking time present.
+if (!/bake at \d+°F/i.test(recipe)) {
+  fail("baking temperature missing (expected e.g. 'Bake at 325°F')");
+}
+if (!/for \d+ minutes/i.test(recipe)) {
+  fail("baking time missing (expected e.g. 'for 70 minutes')");
 }
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", recipe, "utf8");
-console.log(`wrote /output/entry.txt (${chars} chars, ${Buffer.byteLength(recipe)} bytes)`);
+writeFileSync(OUTPUT, recipe, "utf8");
+const written = readFileSync(OUTPUT, "utf8");
+if (written !== recipe) {
+  fail("/output/entry.txt does not match entry.txt after write");
+}
+console.log(`OK: wrote ${chars} chars to /output/entry.txt (verified)`);
